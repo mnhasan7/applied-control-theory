@@ -1,0 +1,144 @@
+/* Mathematical reading */
+.plots figure>button.inline{display:flex;margin:10px auto 0}
+.display-equation{font-size:1.02rem;color:var(--ink);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;margin:25px 0 13px;padding:6px 0;letter-spacing:normal}
+.display-equation .katex-display{margin:0;width:max-content;min-width:100%;padding:5px 2px}
+.copy .lead-equation,.lead .display-equation{font-size:1.17rem;margin:29px 0 19px;padding-block:15px;border-block:1px solid var(--line)}
+.copy .terms,.ref-body .terms{color:#414141}
+.terms{line-height:1.65}
+.concept{margin:30px auto 37px;max-width:620px;color:#111}
+.concept svg{fill:currentColor;stroke-linejoin:round;width:100%;font:13px var(--mono);letter-spacing:normal}
+.concept .ink-note{paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.concept figcaption{font-size:16px;line-height:1.55;margin-top:13px;color:#343434}
+.concept .narrow{display:none}
+.scope{display:block;position:relative;width:100%;text-align:left;cursor:zoom-in;overflow:hidden;--x:50%;--y:50%;--r:clamp(48px,9vw,84px)}
+.scope .sheet{display:block;pointer-events:none}
+.scope .inspect{position:absolute;right:3%;top:0;font-size:13px;color:var(--muted);line-height:1.2}
+.scope:hover .inspect{text-decoration:underline;text-underline-offset:3px}
+.scope .lens,.scope .ring{position:absolute;pointer-events:none;display:none}
+.scope .lens{inset:0;background:var(--paper);clip-path:circle(var(--r) at var(--x) var(--y))}
+.scope .lens .sheet{transform-origin:var(--x) var(--y);transform:scale(2)}
+.scope .ring{left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:calc(2 * var(--r));aspect-ratio:1;border-radius:50%;border:1px solid black;box-shadow:0 0 0 2px #fff,0 0 0 3px #1117}
+.scope .ring:after{content:"2×";position:absolute;left:50%;bottom:0;transform:translate(-50%,35%);background:var(--ink);color:white;font:12px/1.4 var(--mono);padding:0 6px}
+.scope[aria-pressed=true]{cursor:zoom-out}
+.scope[aria-pressed=true] .inspect{display:none}
+.scope[aria-pressed=true] :is(.lens,.ring){display:block}
+.reading .story-title{margin-top:54px}
+@media(max-width:525px){
+  .concept .narrow{display:block;font-size:12px}
+  .concept .wide{display:none}
+  .concept figcaption{font-size:15px}
+}
+.signal-flow{margin:27px 0 22px;color:var(--ink)}
+.signal-flow>div{overflow:auto;scrollbar-width:thin}
+.signal-flow svg{width:100%;fill:var(--ink);font:400 14px var(--mono);letter-spacing:normal}
+.diagram-scale{display:none}
+.signal-flow.enlarged svg{min-width:620px}
+.signal-flow rect,.signal-flow circle,.signal-flow path{fill:none;stroke:currentColor;stroke-width:1.5}
+.signal-flow .hot{stroke:currentColor;stroke-width:2;fill:var(--soft)}
+.signal-flow .junction{fill:var(--ink);stroke:none}
+.signal-flow figcaption{font-size:14px;line-height:1.55;color:var(--muted);text-align:center;max-width:530px;margin:7px auto}
+.lab a.inline{white-space:normal}
+.reading details+details{margin-top:8px}
+.eyebrow{line-height:1.5}
+/* File analysis */
+.studio .stage-title h2{font-size:clamp(21px,2.3vw,28px)}
+.importer,.import-actions,.stage-title,.file-info,.window{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.importer,.stage-title{justify-content:space-between}
+.importer{padding:47px 0 22px}
+.importer h1{font-size:clamp(31px,5vw,56px)}
+.studio p{color:#414141;line-height:1.65;max-width:780px;margin:10px 0 17px}
+.importer p{font-size:17px;margin:12px 0 0}
+.importer .button{gap:11px}
+#choose svg{transform:rotate(180deg)}
+.importer .inline{font-size:14px}
+.studio.dragging .importer{outline:2px dashed var(--ink);outline-offset:5px}
+.studio [hidden]{display:none}
+.studio summary{padding:14px 0;font-size:15px}
+.studio pre{font:500 14px/1.7 var(--mono);overflow:auto;background:var(--soft);padding:15px}
+.studio .guide{border-top:0}
+.studio .guide[open]{padding-bottom:18px}
+.studio .guide summary{justify-content:flex-start;gap:12px}
+.studio .guide summary::after{margin:0}
+.studio .file-info{padding:25px 0 20px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.file-info strong{overflow-wrap:anywhere;max-width:100%;font-weight:620;font-size:18px}
+.file-info span,.studio .note,.studio span.note{font-size:14px;color:var(--muted)}
+.file-info button{margin-left:auto}
+.studio .analysis-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:6%;align-items:start}
+.studio .mapping>*{min-width:0}
+.studio .mapping{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.studio h2{font-size:23px}
+.studio .mapping h2{font-size:21px}
+.studio label{display:grid;gap:4px;font-size:14px;min-width:0;font-weight:560}
+.studio select,.studio input{height:40px;min-width:0;width:100%;border:1px solid var(--line);border-radius:5px;padding:6px 10px;font-size:15px;background:transparent;font-weight:450}
+.studio option{background:var(--paper)}
+.studio .at-start{display:flex;gap:8px;align-items:center}
+.studio .at-start input{width:17px;height:17px;margin:0;accent-color:var(--ink)}
+.mapping #initial{grid-column:1/-1}
+.window{gap:12px}
+.window label{flex:1}
+.studio .mapping .button{margin-top:4px;padding:11px 12px}
+.studio .mapping .note{font-size:13px}
+.studio .problem,.studio #issue:not(:empty){border-left:3px solid var(--ink);padding:6px 14px;color:var(--ink);font-weight:bold}
+.studio #issue:empty{display:none}
+.studio #fit:not(:empty),.studio #comparison:not(:empty){margin-top:38px;border-top:1px solid var(--line);padding-top:32px}
+.studio .stats{border:0;padding:24px 0 13px;gap:15px 7%}
+.studio .stats dd{font-size:21px}
+.fit-explain{display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:center;margin:10px 0 21px}
+.fit-explain>div{min-width:0}
+.fit-explain .display-equation{margin:0}
+.fit-explain .note{text-align:center;margin-bottom:0}
+.studio #residual[open]{padding-bottom:13px}
+.studio .trial{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:20px;margin:23px 0 17px}
+.studio .table-wrap{overflow:auto;margin:18px 0 24px}
+.studio table{border-collapse:collapse;font-size:15px;width:100%;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.studio th,.studio td{padding:13px 12px 13px 8px;border-bottom:1px solid var(--line)}
+.studio thead{font-size:14px;color:var(--muted)}
+.studio th{font-weight:600}
+.studio th:first-child{text-align:left;position:sticky;left:0;background:var(--paper)}
+.studio .swatch{display:inline-block;vertical-align:middle;margin-right:7px}
+.studio .legend .swatch{margin-right:0}
+#test-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px}
+#test-plots figure+figure{margin-top:0}
+#test-plots .plot-top{flex-direction:column;align-items:flex-start}
+.studio .methods{margin-top:24px}
+.studio .methods>*:not(summary){max-width:700px;margin-inline:auto}
+.studio .methods h3{margin-top:30px}
+.studio .methods .display-equation{margin-block:14px}
+.studio button:disabled{color:var(--muted);cursor:default}
+.studio .guide summary{padding-top:0}
+#outcomes{color:var(--ink)}
+#outcomes table{color:var(--ink)}
+@media(max-width:1080px){
+  .studio .analysis-layout{gap:4%}
+  #test-plots{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+  .studio .analysis-layout{display:block}
+  .studio .mapping{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:34px}
+  .mapping h2,.mapping .note{grid-column:1/-1}
+  .studio .trial{grid-template-columns:1fr 1fr}
+  .fit-explain{display:block}
+  .fit-explain .note{margin-bottom:20px}
+  .mapping .window{gap:6px}
+}
+@media(max-width:720px){
+  .read-nav span{white-space:nowrap}
+  .read-nav{gap:8px}
+  .display-equation,.lead .display-equation{font-size:clamp(14px,3.6vw,17px)}
+  .signal-flow figcaption{text-align:left;font-size:13px}
+  .diagram-scale{display:block;font-size:13px;color:var(--ink);font-weight:600;padding:7px 0}
+  .studio select,.studio input{font-size:16px;padding-inline:6px}
+  .importer{padding-top:30px}
+  .import-actions,.stage-title,.file-info{gap:12px}
+  .studio .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio .stats dd{font-size:20px;overflow-wrap:anywhere}
+  .studio .trial{gap:12px;align-items:end}
+  .studio .mapping .window,.studio .mapping .button{grid-column:1/-1}
+  .file-info button{margin-left:0}
+}
+@media(max-width:390px){
+  .studio .mapping,.studio .trial{grid-template-columns:1fr}
+  .read-nav span{display:none}
+  .read-nav a:first-child{margin-right:auto}
+  .importer .button{padding:11px 13px}
+}

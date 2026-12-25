@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-145 -73 290 138" fill="none" stroke="#222222" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shell" x2="0.15" y2="1">
+      <stop stop-color="#a9a9a9"/>
+      <stop offset=".42" stop-color="#828282"/>
+      <stop offset="1" stop-color="#636363"/>
+    </linearGradient>
+    <linearGradient id="alloy" x2="0.25" y2="1">
+      <stop stop-color="#fefefe"/>
+      <stop offset="1" stop-color="#b8b8b8"/>
+    </linearGradient>
+    <pattern id="mesh" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M0 0V4" stroke-width="1"/>
+    </pattern>
+    <g id="rotor">
+      <ellipse rx="46" ry="4.5" stroke="#656565" stroke-width=".7" stroke-dasharray="22 12 45 48"/>
+      <path fill="#242424" stroke-width="1" d="M-41 1Q-44 -2 -36 -2L-4 -1 2 -2 41 -3Q47 0 31 1L4 1 -4 2Z"/>
+      <path d="M-37 -2v3M37 -3v3" stroke="#7b7b7b" stroke-width="3"/>
+      <path fill="url(#alloy)" d="M-4 1v-4l2 -2h4l2 2v4"/>
+      <path fill="#2a2a2a" d="M-6 4L-4 1h8l2 3v10H-6Z"/>
+      <path fill="url(#alloy)" d="M-8 6Q0 4 8 6v7q-8 2 -16 0Z"/>
+      <path stroke-width="1" d="M-5 8h10M-5 10h10"/>
+      <path fill="url(#shell)" d="M-9 13q9 2 18 0v8q-9 4-18 0Z"/>
+      <path fill="#2a2a2a" d="M-8 21q8 3 16 0l-3 8h-10Z"/>
+      <path d="M-4 25h8" stroke="#f1f1f1"/>
+    </g>
+    <g id="wing">
+      <path fill="#313131" d="M17 -16L55 -34l8 5 -36 21Z"/>
+      <path d="M23 -16l31 -14" stroke="#8e8e8e" stroke-width="3"/>
+      <use href="#rotor" transform="translate(60,-46) scale(.77)"/>
+      <path stroke-width=".8" d="M-1 -43q18 2 27 0M67 -52q13 0 21 2M91 -49l2 .5"/>
+      <path fill="url(#alloy)" d="M17 5l14 4q0 6 5 10l12 16 1 8-8 1 -2 -6 -18 -19Z"/>
+      <path fill="url(#mesh)" d="M20 7l8 3q0 6 5 10l13 18 1 6h-5l-3-7-18-19Z" stroke-width="1"/>
+      <path fill="#272727" d="M38 38l12 -2 4 8q-7 4-14 2Z"/>
+      <path stroke="#dfdfdf" stroke-width="1" d="M44 39l4-.3"/>
+      <path fill="#262626" d="M26 -12l60 -11 10 8 -3 6L34 3Z"/>
+      <path fill="url(#shell)" d="M24 -14l62 -10 4 7 -58 13Z"/>
+      <path d="M37 -14l43 -8" stroke="#c6c6c6" stroke-width="1"/>
+      <path d="M58 -19l4 8m2 -9l4 8" stroke-width="2.4"/>
+      <use href="#rotor" transform="translate(92 -36)"/>
+      <path stroke-width=".9" d="M46 -39q6 -3 30 -4m34 13q24 0 31 -5m-14 -8q6 0 10 2"/>
+    </g>
+  </defs>
+  <use href="#wing"/>
+  <use href="#wing" transform="scale(-1 1)"/>
+  <path fill="#292929" d="M-34 -6L-29 9q2 4 12 5l8 1v5h18v-5l10 -1q8 -1 10 -5l5 -15"/>
+  <path fill="url(#shell)" d="M-40 -9l6 -8 17 -7h34l17 7 6 8 -10 14 -12 3H-18L-30 5Z"/>
+  <path fill="#a5a5a5" d="M-40 -9l6 -8 17 -7h34l17 7 6 8 -19 -4h-42Z"/>
+  <path d="M-30 -17L-17 -22h32" stroke="#e1e1e1" stroke-width="1.5"/>
+  <path d="M-40 -9l13 6 8 10m59 -16L27 -3l-8 10" stroke-width="1.2"/>
+  <path fill="#222222" d="M-14 -8q0 -2 3 -2h22q3 0 3 2l-2 8h-24Z"/>
+  <circle cx="-7" cy="-5" r="2.5" fill="#c0c0c0" stroke-width="1"/>
+  <circle cx="7" cy="-5" r="2.5" fill="#c0c0c0" stroke-width="1"/>
+  <path d="M-6 4H6" stroke="#e3e3e3"/>
+  <path fill="url(#alloy)" d="M-21 16v15h6v-10h30v10h6V16Zm-1 9h5v9h-5zm39 0h5v9h-5z"/>
+  <rect x="-17" y="18" width="34" height="23" rx="5" fill="url(#alloy)"/>
+  <rect x="-14" y="20" width="28" height="20" rx="5" fill="#323232"/>
+  <circle cy="30" r="10.3" fill="#d2d2d2"/>
+  <circle cy="30" r="8" fill="#242424"/>
+  <circle cy="30" r="4.6" stroke="#969696" stroke-width="1"/>
+  <circle cx="-2" cy="28" r="1.9" fill="#f7f7f7" stroke="none"/>
+  <path d="M11 22h1" stroke="#7a7a7a"/>
+</svg>
