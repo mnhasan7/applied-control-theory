@@ -9,6 +9,7 @@ const mathCSS=utf('node_modules/katex/dist/katex.min.css').replace(
   'src:url(data:font/woff2;base64,'+readFileSync('node_modules/katex/dist/'+font).toString('base64')+') format("woff2")')
 async function page(){
   const result = await build({ entryPoints: ['src/app.js'], bundle:true, minify:true,
+    define:{ACT_GA_ENABLED:String(/const id='G-[A-Z0-9]+'/.test(utf('analytics.html')))},
     target:'es2020', write:false, loader:{'.svg':'text'} })
   return utf('src/template.html')
     .replace('/*style*/',()=>[mathCSS,utf('src/style.css'),utf('src/engineering.css')].join('\n'))

@@ -36,6 +36,13 @@ header{position:sticky;top:0;z-index:10;background:var(--paper)}
 .top nav a[aria-current],.utilities a[aria-current]{font-weight:bold}
 .top nav a:hover,.utilities>*:hover,.bottom a:hover,.previous:hover,.end-actions a:hover,.read-nav a:hover,.workspace a:hover,.inline:hover,.actions button:hover,.preview-links a:hover,.highlights a:hover strong,.entry-link:hover h3,.topics button:hover,.bench aside [aria-current]{text-decoration:underline;text-underline-offset:4px}
 .utilities>*{gap:8px}
+.utilities .github{white-space:nowrap}
+.privacy{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:13px;flex-wrap:wrap;padding-block:12px}
+.privacy[hidden]{display:none}
+.privacy p{flex:1 1 320px}
+.privacy button,.bottom button{font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.bottom{align-items:center}
+@media print{.privacy{display:none}}
 main{flex:1}
 main:focus{outline:none}
 .hero{display:grid;grid-template-columns:56% 44%;align-items:center;padding:64px 0 52px}

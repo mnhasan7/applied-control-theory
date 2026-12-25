@@ -1,5 +1,6 @@
 import {parseRecord,selectRecord,sampleCSV} from './models/record.js'
 import {identifyRecord} from './models/identify.js'
+import {trackComparison} from './analytics.js'
 import {compare} from './models/compare.js'
 import {icon} from './icons.js'
 import {draw,swatch} from './plot.js'
@@ -175,7 +176,14 @@ export function renderStudio(main){
         graphs.delete(host);host.replaceChildren()
       }
     }
-    form.oninput=run
+    let reported=false
+    form.oninput=()=>{
+      run()
+      if(!reported&&!$('#save-methods').disabled){
+        trackComparison()
+        reported=true
+      }
+    }
     run()
   }
   function analyze(){

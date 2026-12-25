@@ -35,7 +35,9 @@ Select a lesson title to open it. In list view, use **+** to preview the governi
 - **Reproduce a plot.** CSV exports the plotted samples in long form, including current parameters, series name, axis labels and numeric coordinates. Multiple traces may have different time grids. A constant reference may have only two points.
 - **Connect the advanced ideas.** Lessons 13 and 14 compare feedforward and cascade control. Lesson 15 fits a cooling jacket. Lessons 16 and 17 use a camera dolly and a cold room to explain state-space models and Kalman filtering. Lesson 18 checks robust stability for a family of tracking dishes.
 
-Bookmarks, the last lesson, completion and layout preference use browser storage when available. Storage can differ by browser, local file path and web address. Slider settings last for the current page session. Worksheet values clear when leaving the experiment. Imported data stays in tab memory until cleared, replaced or reloaded. There is no account, telemetry or server upload.
+Bookmarks, the last lesson, completion and layout preference use browser storage when available. Storage can differ by browser, local file path and web address. Slider settings last for the current page session. Worksheet values clear when leaving the experiment. Imported data stays in tab memory until cleared, replaced or reloaded.
+
+When configured with a measurement ID in `analytics.html` before building, GitHub Pages offers optional Google Analytics for page views and the first successful tuning adjustment per comparison (`pid_compare`). Use **Analytics settings** in the footer to change your choice. The site skips analytics offline and when Global Privacy Control or Do Not Track is enabled. The lab passes only a predefined route and event name to the tracking frame. Google receives browser and network information when the tag loads. No filenames, CSV rows, search terms or controller settings are included in the events.
 
 ## Fit a recorded step
 

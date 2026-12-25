@@ -5,6 +5,7 @@ import {leadEquation} from './math.js'
 import { figure } from './art/figures.js'
 import { renderReader,renderLab,renderReference } from './reader.js'
 import {renderStudio} from './studio.js'
+import {initAnalytics,trackPage} from './analytics.js'
 
 const $=s=>document.querySelector(s)
 const main=$('main'),dialog=$('dialog')
@@ -30,6 +31,7 @@ function header(active) {
     <div class="utilities">
       <button data-search aria-label="Search lessons" title="Search lessons (/)">${icon('search',19)}<span>Search</span></button>
       <a href="#saved" aria-label="Saved lessons" ${active==='saved'?'aria-current="page"':''}>${icon('book',20,prefs.saved.length>0)}<span>Saved</span></a>
+      <a class="github" href="https://github.com/mnhasan7/applied-control-theory" aria-label="Applied Control Theory on GitHub"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6V21c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.2-3.2c-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.6 11.6 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.2v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 .5"/></svg><span>GitHub ↗</span></a>
     </div>
   </div>`
 }
@@ -171,6 +173,7 @@ document.addEventListener('click',e=>{
   }
 })
 $('footer').innerHTML=`<div class="wrap bottom"><span>© ${new Date().getFullYear()} Mohammad Hasan</span><a href="#reference">Formulas &amp; sources ${icon('link',16)}</a></div>`
+initAnalytics($('footer .bottom'))
 function route(){
   dispose?.()
   dispose=null
@@ -198,6 +201,7 @@ function route(){
     home(path==='saved')
   }
   document.title=(title?title+' · ':'')+'Applied Control Theory'
+  trackPage(path,l?.id)
   observeEquations()
   window.scrollTo(0,0)
   main.focus({preventScroll:true})
