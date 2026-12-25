@@ -20,7 +20,7 @@ export function trackComparison(){
   if(current==='csv')send('pid_compare')
 }
 export function initAnalytics(footer){
-  if(!ACT_GA_ENABLED)return
+  if(typeof ACT_GA_ENABLED!=='undefined'&&!ACT_GA_ENABLED)return
   if(location.origin+location.pathname!==site&&location.origin+location.pathname!==site+'index.html')return
   if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return
   const bar=document.createElement('aside')
